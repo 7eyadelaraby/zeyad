@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<div class="creator-credit">
+
+    <img src="profile.webp" alt="Zeyad">
+
+    <div class="creator-info">
+        <span>🎓 Study Hub</span>
+        <small>Created by Zeyad Elaraby © 2026</small>
+    </div>
+
+</div>
+<body>
+    
+
+    
+<div class="sidebar">
+    <h1>🎓 Study Hub</h1>
+    <p>Learn • Plan • Achieve</p>
+
+    <nav>
+        <a href="#" class="active" onclick="showSection('dashboard'); return false;">🏠 Dashboard</a>
+        <a href="#" onclick="showSection('subjects'); return false;">📚 My Subjects</a>
+        <a href="#" onclick="showSection('tasks'); return false;">📝 My Tasks</a>
+        <a href="#" onclick="showSection('planner'); return false;">📅 Weekly Planner</a>
+        <a href="#" onclick="showSection('timer-section'); return false;">⏱️ Timer</a>
+        <a href="#" onclick="showSection('progress'); return false;">📊 Progress</a>
+    </nav>
+</div>
+        <div class="motivation">
+            <h3>🏆 You Can Do It!</h3>
+            <p>Keep going, you're closer to your goals!</p>
+        </div>
+    </div>
+<main class="container">
+
+    <!-- Dashboard -->
+    <section class="page-section active" id="dashboard">
+        <header class="welcome">
+    <div class="welcome-text">
+        <h1>Welcome to Study Hub! 👋</h1>
+        <p>Study smart, achieve more!</p>
+    </div>
+
+    <button id="themeToggle" onclick="toggleTheme()">
+        🌙 Dark Mode
+    </button>
+</header>
+
+        <div class="card study-intro-card">
+
+    <div class="intro-icon">🎓</div>
+
+    <div class="intro-content">
+        <h2>Welcome to Your Study Space</h2>
+        <p>Organize your learning, manage your tasks and achieve your goals!</p>
+    </div>
+
+</div>
+    </section>
+
+    <!-- Subjects -->
+    <section class="page-section" id="subjects">
+    <div class="card subjects-card">
+
+        <div class="subjects-header">
+            <h2>📚 My Subjects</h2>
+            <p>Manage your study subjects</p>
+        </div>
+
+        <div class="subject-input-group">
+            <input id="subjectInput" placeholder="Enter subject name">
+            <button onclick="addSubject()">+ Add Subject</button>
+        </div>
+
+        <ul id="subjectList"></ul>
+
+    </div>
+</section>
+
+    <!-- Tasks -->
+    <section class="page-section" id="tasks">
+        <div class="card">
+            <h2>📝 My Tasks</h2>
+            <input id="taskInput" placeholder="Enter your task">
+            <button onclick="addTask()">Add Task</button>
+            <ul id="taskList"></ul>
+        </div>
+    </section>
+
+<!-- Weekly Planner -->
+<section class="page-section" id="planner">
+    <div class="card planner-card">
+
+        <div class="planner-header">
+            <h2>📅 Weekly Study Planner</h2>
+            <p>Plan your week, crush your goals! ✨</p>
+        </div>
+
+        <div class="days-grid" id="daysGrid"></div>
+
+        <div class="planner-input">
+            <input
+                type="text"
+                id="planInput"
+                placeholder="What will you study?"
+            >
+            <button onclick="addPlan()">+ Add Plan</button>
+        </div>
+
+    </div>
+</section>
+
+    <!-- Timer -->
+    <section class="page-section" id="timer-section">
+        <div class="card timer-card">
+            <h2>⏱️ Focus Timer</h2>
+            <div id="timer">25:00</div>
+
+            <button onclick="startTimer()">Start</button>
+            <button onclick="pauseTimer()">Pause</button>
+            <button onclick="resetTimer()">Reset</button>
+
+            <div class="study-total">
+                <h3>Total Study Time</h3>
+                <p id="totalStudyTime">0 Minutes</p>
+
+                <div class="study-sessions">
+                    <h3>Completed Sessions</h3>
+                    <p id="completedSessions">0</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress -->
+    <section class="page-section" id="progress">
+
+        <div class="card goal-card">
+            <h3>Daily Study Goal 🎯</h3>
+
+            <input type="number" id="dailyGoal"
+                placeholder="Enter minutes">
+
+            <button onclick="saveGoal()">Save Goal</button>
+
+            <p id="goalProgress">0 / 120 Minutes</p>
+
+            <div class="progress-bar">
+                <div id="goalBar"></div>
+            </div>
+        </div>
+
+        <div class="card streak-card">
+            <h3>Study Streak 🔥</h3>
+            <p id="studyStreak">0 Days</p>
+        </div>
+
+<section class="card progress-card" id="progress">
+
+    <h3>📊 My Progress</h3>
+
+    <div class="progress-layout">
+
+        <div class="progress-stats">
+
+            <div class="stat-box">
+                <h2 id="subjectCount">0</h2>
+                <p>My Subjects</p>
+            </div>
+
+            <div class="stat-box">
+                <h2 id="totalTasks">0</h2>
+                <p>Total Tasks</p>
+            </div>
+
+            <div class="stat-box">
+                <h2 id="completedCount">0</h2>
+                <p>Completed Tasks</p>
+            </div>
+
+        </div>
+
+        <div class="completion-container">
+            <h3>Completion Rate</h3>
+
+            <div class="progress-circle" id="progressCircle">
+                <div class="circle-inner">
+                    <span id="progressPercentage">0%</span>
+                </div>
+            </div>
+
+            <p>Tasks Completed</p>
+        </div>
+
+    </div>
+
+</section>
+
+        </section>
+
+    </section>
+
+</main>
+
+
+</section>
+<script src="script.js"></script>
+
+</body>
+</html>
